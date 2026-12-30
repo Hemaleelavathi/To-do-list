@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="My Task Manager — a clean, modern, and responsive to-do list web application with automatic LocalStorage persistence."
+    />
+    <title>My Task Manager</title>
+
+    <!-- Google Font: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Application Header -->
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="4" />
+                <path d="M8 12l2.6 2.6L16 9.2" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="app-title">My Task Manager</h1>
+              <p class="app-subtitle">
+                Organize your day, focus on what matters, and celebrate every win.
+              </p>
+            </div>
+          </div>
+
+          <div class="date-badge" aria-label="Current date">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="current-date">Today</span>
+          </div>
+        </div>
+
+        <div class="header-progress">
+          <div class="progress-meta">
+            <span id="progress-label">Your progress</span>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Task completion progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progress-bar-container"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Task Statistics Section -->
+        <section class="stats-grid" aria-label="Task statistics">
+          <article class="stat-card">
+            <div class="stat-icon stat-icon--total" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <line x1="9" y1="12" x2="15" y2="12" />
+                <line x1="9" y1="16" x2="13" y2="16" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Total Tasks</span>
+              <span class="stat-value" id="total-count">0</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon stat-icon--active" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15 14" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Remaining</span>
+              <span class="stat-value" id="active-count">0</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon stat-icon--done" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8.5 12.2l2.3 2.3 4.8-5" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value" id="completed-count">0</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Task Input Card -->
+        <section class="composer-card" aria-label="Add a new task">
+          <form id="task-form" class="task-form" novalidate>
+            <div class="input-group">
+              <label for="task-input" class="visually-hidden">New task</label>
+              <svg
+                class="input-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <input
+                type="text"
+                id="task-input"
+                class="task-input"
+                placeholder="Add a new task for today..."
+                autocomplete="off"
+                maxlength="200"
+                aria-describedby="input-error"
+              />
+            </div>
+            <button type="submit" id="add-task-btn" class="btn btn-primary">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Task</span>
+            </button>
+          </form>
+          <p id="input-error" class="input-error" role="alert" aria-live="polite"></p>
+        </section>
+
+        <!-- Task Board Card -->
+        <section class="board-card" aria-label="Task list">
+          <!-- Storage Notice (hidden unless storage error or recovery occurs) -->
+          <div id="storage-notice" class="storage-notice" role="status" hidden>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="storage-notice-text"></span>
+          </div>
+
+          <!-- Filter & Clear Toolbar -->
+          <div class="board-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter tasks">
+              <button
+                type="button"
+                class="filter-btn is-active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All
+                <span class="filter-count" id="filter-count-all">0</span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="active"
+                aria-pressed="false"
+              >
+                Active
+                <span class="filter-count" id="filter-count-active">0</span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="completed"
+                aria-pressed="false"
+              >
+                Completed
+                <span class="filter-count" id="filter-count-completed">0</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="clear-completed-btn"
+              class="btn btn-clear"
+              disabled
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg>
+              <span>Clear Completed</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Task List -->
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+          <!-- Friendly Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon" id="empty-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="M9 14l2 2 4-4" />
+              </svg>
+            </div>
+            <h2 id="empty-title" class="empty-title">No tasks yet</h2>
+            <p id="empty-subtitle" class="empty-subtitle">
+              Add your first task above to start building momentum for your day.
+            </p>
+          </div>
+
+          <!-- Board Footer Summary -->
+          <div class="board-footer">
+            <p id="remaining-summary" class="remaining-summary">0 active tasks remaining</p>
+            <div class="sync-status" title="Tasks are automatically saved in your browser">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span id="sync-status-text">Saved locally</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>&copy; <span id="footer-year">2026</span> My Task Manager. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>
