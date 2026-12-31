@@ -6,8 +6,8 @@ A clean, modern, and responsive **Dynamic Task Manager (To-Do List)** web applic
 
 ## Live Links
 
-- **GitHub Repository:** `https://github.com/your-username/my-task-manager` *(replace with your repository URL)*
-- **Live Demo:** `https://your-username.github.io/my-task-manager/` *(replace with your deployed URL)*
+- **GitHub Repository:** `https://github.com/Hemaleelavathi/To-do-list` *(replace with your repository URL)*
+- **Live Demo:** `https://hemaleelavathi.github.io/To-do-list` *(replace with your deployed URL)*
 
 ---
 
